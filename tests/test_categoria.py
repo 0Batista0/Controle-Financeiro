@@ -1,5 +1,10 @@
-class Categoria:
-    def __init__(self, nome: str):
-        if not nome or not nome.strip():
-            raise ValueError("O nome da categoria não pode ser vazio.")
-        self.nome = nome.strip()
+import pytest
+from financeiro.categoria import Categoria
+
+def test_criar_categoria_valida():
+    cat = Categoria("Alimentação")
+    assert cat.nome == "Alimentação"
+
+def test_criar_categoria_com_nome_vazio():
+    with pytest.raises(ValueError, match="O nome da categoria não pode ser vazio."):
+        Categoria("   ")
