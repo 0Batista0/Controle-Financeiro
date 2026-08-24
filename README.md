@@ -1,10 +1,10 @@
-# Sistema de Gestão Financeira 💰
+# Sistema de Gestão Financeira 
 
 Este projeto é um sistema de controle e gestão financeira desenvolvido em Python, aplicando conceitos de **Programação Orientada a Objetos (POO)** e **Testes Automatizados com Pytest**.
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## Tecnologias Utilizadas
 
 - **Python 3.11+**
 - **Pytest** (para testes unitários)
@@ -12,7 +12,7 @@ Este projeto é um sistema de controle e gestão financeira desenvolvido em Pyth
 
 ---
 
-## 🚀 Como Executar o Projeto
+## Como Executar o Projeto
 
 Siga o passo a passo abaixo para configurar o ambiente e executar os testes na sua máquina.
 
