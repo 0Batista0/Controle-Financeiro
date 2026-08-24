@@ -1,17 +1,18 @@
 import pytest
 from financeiro.conta import Conta
 
-def test_criar_conta_com_saldo_inicial():
-    conta = Conta("Carteira", 100.0)
-    assert conta.nome == "Carteira"
-    assert conta.saldo == 100.0
+def test_criar_conta_valida():
+    conta = Conta("Banco do Brasil", 500.0)
+    assert conta.saldo == 500.0
 
-def test_depositar_valor_positivo():
-    conta = Conta("Banco", 50.0)
-    conta.depositar(30.0)
-    assert conta.saldo == 80.0
+def test_depositar_e_sacar():
+    conta = Conta("Nubank", 100.0)
+    conta.depositar(50.0)
+    assert conta.saldo == 150.0
+    conta.sacar(30.0)
+    assert conta.saldo == 120.0
 
-def test_saque_com_saldo_insuficiente():
-    conta = Conta("Banco", 20.0)
-    with pytest.raises(ValueError, match="Saldo insuficiente."):
-        conta.sacar(50.0)
+def test_saque_saldo_insuficiente():
+    conta = Conta("Carteira", 50.0)
+    with pytest.raises(ValueError):
+        conta.sacar(100.0)

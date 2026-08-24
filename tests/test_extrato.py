@@ -4,22 +4,19 @@ from financeiro.lancamento import Lancamento
 from financeiro.fechamento import Fechamento
 from financeiro.extrato import Extrato
 
-def test_extrato_consolida_multiplos_fechamentos():
-    cat = Categoria("Geral")
-    
-    # Fechamento de Janeiro
-    l1 = Lancamento("Salário Jan", 3000.0, date(2026, 1, 5), cat, "CREDITO")
-    l2 = Lancamento("Aluguel Jan", 1000.0, date(2026, 1, 10), cat, "DEBITO")
-    f_jan = Fechamento(date(2026, 1, 1), date(2026, 1, 31), [l1, l2])
-    
-    # Fechamento de Fevereiro
-    l3 = Lancamento("Salário Fev", 3000.0, date(2026, 2, 5), cat, "CREDITO")
-    l4 = Lancamento("Aluguel Fev", 1000.0, date(2026, 2, 10), cat, "DEBITO")
-    f_fev = Fechamento(date(2026, 2, 1), date(2026, 2, 28), [l3, l4])
-    
-    # Extrato Consolidado
-    extrato = Extrato([f_jan, f_fev])
-    
-    assert extrato.total_receitas() == 6000.0
-    assert extrato.total_despesas() == 2000.0
-    assert extrato.saldo_final() == 4000.0
+def test_extrato_consolidado():
+    cat_rec = Categoria("Serviços", "receita")
+    cat_desp = Categoria("Impostos", "despesa")
+
+    l1 = Lancamento("Projeto A", 2000.0, cat_rec, date(2026, 4, 10))
+    l2 = Lancamento("Imposto A", 300.0, cat_desp, date(2026, 4, 15))
+    f1 = Fechamento(date(2026, 4, 1), date(2026, 4, 30), [l1, l2])
+
+    l3 = Lancamento("Projeto B", 1500.0, cat_rec, date(2026, 5, 10))
+    f2 = Fechamento(date(2026, 5, 1), date(2026, 5, 31), [l3])
+
+    extrato = Extrato([f1, f2])
+
+    assert extrato.total_receitas_acumuladas() == 3500.0
+    assert extrato.total_despesas_acumuladas() == 300.0
+    assert extrato.resultado_consolidado() == 3200.0

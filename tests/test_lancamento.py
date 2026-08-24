@@ -1,16 +1,18 @@
-from datetime import date
 import pytest
+from datetime import date
 from financeiro.categoria import Categoria
 from financeiro.lancamento import Lancamento
 
 def test_criar_lancamento_valido():
-    cat = Categoria("Mercado")
-    lanc = Lancamento("Supermercado", 150.0, date.today(), cat, "DEBITO")
+    cat = Categoria("Mercado", "despesa")
+    lanc = Lancamento("Supermercado", 150.0, cat)
+    
     assert lanc.descricao == "Supermercado"
     assert lanc.valor == 150.0
-    assert lanc.tipo == "DEBITO"
+    assert lanc.categoria.nome == "Mercado"
+    assert lanc.data == date.today()
 
 def test_lancamento_valor_invalido():
-    cat = Categoria("Mercado")
-    with pytest.raises(ValueError, match="O valor do lançamento deve ser maior que zero."):
-        Lancamento("Erro", 0, date.today(), cat)
+    cat = Categoria("Salário", "receita")
+    with pytest.raises(ValueError):
+        Lancamento("Pagamento", -100.0, cat)

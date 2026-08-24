@@ -1,15 +1,15 @@
-from typing import List
+from datetime import date
 from financeiro.fechamento import Fechamento
 
 class Extrato:
-    def __init__(self, fechamentos: List[Fechamento]):
+    def __init__(self, fechamentos: list[Fechamento]):
         self.fechamentos = fechamentos
 
-    def total_receitas(self) -> float:
-        return sum(f.total_creditos() for f in self.fechamentos)
+    def total_receitas_acumuladas(self) -> float:
+        return sum(f.total_receitas() for f in self.fechamentos)
 
-    def total_despesas(self) -> float:
-        return sum(f.total_debitos() for f in self.fechamentos)
+    def total_despesas_acumuladas(self) -> float:
+        return sum(f.total_despesas() for f in self.fechamentos)
 
-    def saldo_final(self) -> float:
-        return self.total_receitas() - self.total_despesas()
+    def resultado_consolidado(self) -> float:
+        return self.total_receitas_acumuladas() - self.total_despesas_acumuladas()

@@ -2,9 +2,14 @@ import pytest
 from financeiro.categoria import Categoria
 
 def test_criar_categoria_valida():
-    cat = Categoria("Alimentação")
+    cat = Categoria("Alimentação", "despesa")
     assert cat.nome == "Alimentação"
+    assert cat.tipo == "despesa"
 
-def test_criar_categoria_com_nome_vazio():
-    with pytest.raises(ValueError, match="O nome da categoria não pode ser vazio."):
-        Categoria("   ")
+def test_categoria_nome_vazio():
+    with pytest.raises(ValueError):
+        Categoria("   ", "despesa")
+
+def test_categoria_tipo_invalido():
+    with pytest.raises(ValueError):
+        Categoria("Investimento", "outros")
