@@ -114,3 +114,18 @@ Controle-Financeiro/
 ├── requirements.txt         # Lista de dependências
 └── README.md                # Documentação do projeto
 ```
+---
+
+## Perguntas Frequentes & Defesa do Projeto (POO)
+
+### 1. Por que validar no construtor (__init__) e usar raise ValueError em vez de print()?
+Validamos no __init__ para garantir a invariante do objeto, impedindo que ele seja instanciado em um estado inválido. O print() apenas exibe uma mensagem na tela, mas permite que o código continue executando com dados corrompidos. O raise ValueError interrompe a execução com um erro explícito e permite a validação por testes automatizados (pytest.raises).
+
+### 2. Como as classes se relacionam (Associação e Injeção de Dependência)?
+As classes comunicam-se via Associação. O Lancamento recebe uma Categoria pronta; o Fechamento recebe uma lista de Lancamentos; a Conciliacao recebe um Fechamento; e o Extrato recebe uma lista de Fechamentos. Isso evita acoplamento forte entre as classes.
+
+### 3. Como a classe Conciliacao valida o saldo?
+Ela recebe um objeto Fechamento e compara o resultado de fechamento.saldo_periodo() com o saldo esperado do extrato bancário. Usa a função round(..., 2) para evitar erros de precisão decimal inerentes aos pontos flutuantes do Python. Se houver divergência, lança uma exceção ValueError.
+
+### 4. Como é gerido o saldo da conta?
+A alteração de saldo da classe Conta é encapsulada em métodos próprios (depositar e sacar). O método depositar impede valores negativos ou nulos, e o sacar valida se existe saldo suficiente antes de efetuar a operação, protegendo o atributo interno.
