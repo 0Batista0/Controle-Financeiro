@@ -116,8 +116,6 @@ Controle-Financeiro/
 ```
 ---
 
-## Perguntas Frequentes & Defesa do Projeto (POO)
-
 ### 1. Por que validar no construtor (__init__) e usar raise ValueError em vez de print()?
 Validamos no __init__ para garantir a invariante do objeto, impedindo que ele seja instanciado em um estado inválido. O print() apenas exibe uma mensagem na tela, mas permite que o código continue executando com dados corrompidos. O raise ValueError interrompe a execução com um erro explícito e permite a validação por testes automatizados (pytest.raises).
 
