@@ -1,5 +1,25 @@
 # Documento de decisões
 
+## Padrões usados e a dor que cada um resolve
+| Padrão | Dor antes dele | Onde |
+|---|---|---|
+| Strategy | `if/elif` crescendo a cada regra de juros, rendimento ou correção | `dominio/estrategias.py` |
+| Simple Factory | a escolha de leitor e importador espalhada em quem importa | `leitores.py`, `importadores.py` |
+| Factory Method (com um método modelo) | o fluxo de exportação repetido em cada formato | `exportadores.py` |
+| Injeção de dependências | casos de uso presos a um banco ou formato, difíceis de testar | `composicao.py` |
+| Repository | regras de negócio misturadas com SQL | `dominio/repositorios.py` |
+| Publicação e assinatura (barramento) | registrar um lançamento teria de conhecer metas, alertas e auditoria | `barramento.py`, `manipuladores.py` |
+| Chain of Responsibility (bônus) | regras de categorização com prioridade dentro da importação | `categorizacao.py` |
+
+## Padrões considerados e recusados
+- **State:** os estados do lançamento só mudam quais transições valem, sem comportamento próprio; uma tabela basta.
+- **Singleton:** a raiz de composição já cria uma instância de cada objeto, sem estado global.
+- **Observer direto na entidade:** obrigaria quem publica a gerenciar assinantes; o barramento concentra isso.
+- **Command:** não há fila nem desfazer genérico; estornar é uma regra do domínio.
+- **Builder:** os objetos têm poucos parâmetros, e argumentos nomeados bastam.
+- **Composite:** não há categorias dentro de categorias.
+- **Decorator:** não há comportamento extra (log, repetição) a empilhar sobre uma operação.
+
 ## Parte 1 — Domínio
 - **`Fechamento` referencia ou copia?** Referencia os lançamentos, numa tupla: a lista não muda depois, mas cada objeto continua sendo o mesmo. Não é uma "foto" imutável; como o fechamento é recalculado a cada relatório e não é gravado, isso basta. Estornados ficam de fora.
 - **`Conciliacao` é classe própria**, porque conferir é outra responsabilidade que não a de somar. Ela compara o saldo do período com o esperado e confere débitos contra créditos de transferências.
@@ -38,6 +58,8 @@
 - **Contratos:** repositórios no domínio; leitores, importadores, exportador, notificação, auditoria e barramento nas portas da aplicação.
 
 ## Final — Eventos
+- **Para a persistência ficar completa** seria preciso gravar as regras de categorização (para o usuário editá-las) e, se existirem no futuro, as aplicações financeiras.
+- **Por que esses fatos:** o registro de um lançamento e o estouro de uma meta têm quem reaja a eles. Conciliar, estornar e cadastrar não anunciam eventos porque hoje nada reage; por isso também não aparecem na auditoria.
 - `LancamentoRegistrado` e `MetaEstourada`, imutáveis (`frozen`) e no passado.
 - **Carregam objetos**, não ids: os handlers rodam no mesmo processo e precisam de categoria, data e valor. O `frozen` não congela o objeto interno.
 - Publicados **depois** de salvar.
@@ -45,10 +67,10 @@
 - **Falha: isolar e registrar.** O lançamento é um fato; um alerta que falha não deve desfazê-lo. O erro vai para o log e para a auditoria (menu, opção 10), que o próprio usuário consulta. Não há repetição automática.
 - O alerta é reenviado a cada novo gasto enquanto a meta continuar estourada.
 - **Atomicidade:** um lançamento é uma única gravação (o saldo é calculado). O lote importado é uma transação. Categorias novas da importação e a auditoria são gravadas à parte: uma queda no meio pode deixar categoria sem uso ou lançamento sem registro de auditoria.
-- **Com filas reais:** eventos levariam ids e dados serializáveis, handlers teriam de ser idempotentes e seria preciso uma outbox para não perder eventos.
+- **Com filas reais, mudariam:** um novo adaptador no lugar de `infraestrutura/barramento.py`; `composicao.py`; `dominio/eventos.py` (ids e dados serializáveis); `aplicacao/manipuladores.py` (recarregar pelo id e ser idempotente); `aplicacao/casos_de_uso.py` (montar os novos eventos); `infraestrutura/sqlite.py` (outbox, para não perder eventos). **Não mudariam:** as entidades, `entrada/`, leitores, importadores e exportadores.
 
 ## Interface
-Menu de terminal e cenário fixo: não exigem dependências e demonstram o sistema. A interface precisou saber o que os casos de uso não sabem: formato de número e data digitados, e numeração para escolher um lançamento. Uma API REST ficou de fora por acrescentar dependência sem exercitar regra nova.
+Menu de terminal e cenário fixo: não exigem dependências e demonstram o sistema. A interface precisou saber o que os casos de uso não sabem: formato de número e data digitados, e numeração para escolher um lançamento. Uma API REST ficou de fora por acrescentar dependência sem exercitar regra nova. **Se a interface fosse trocada,** mudariam `entrada/` e `main.py`; domínio e aplicação continuariam iguais, porque a interface só chama casos de uso. Uma API com requisições simultâneas ainda exigiria rever a conexão SQLite em `composicao.py`.
 
 ## Padrão bônus — Chain of Responsibility
 - **Dor:** extratos importados não trazem categoria, e as regras (por descrição, por valor, padrão) têm prioridade e crescem. Sem o padrão, seria um `if/elif` dentro de `ImportarExtrato`.
