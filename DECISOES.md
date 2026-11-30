@@ -9,6 +9,7 @@
 
 ## Parte 2 — Strategy
 - **Três contratos separados** (rendimento, juros, correção): os parâmetros e o resultado diferem (valor rendido, montante, valor corrigido). A poupança reutiliza o cálculo de juros compostos, sem fingir ser do mesmo tipo.
+- **Rendimentos:** poupança, CDB pré-fixado e CDB pós-fixado (um índice por mês).
 - **A estratégia é um objeto passado por quem calcula.** Não há entidade de aplicação financeira neste sistema, então nenhuma a guarda como atributo.
 - **Extensão sem editar:** um novo índice ou regime de juros é uma nova subclasse.
 - As estratégias fazem parte do domínio e têm testes, mas **não aparecem no menu**.
@@ -57,6 +58,7 @@ Menu de terminal e cenário fixo: não exigem dependências e demonstram o siste
 - **Fontes:** Gamma, Helm, Johnson e Vlissides, *Design Patterns* (1994), "Chain of Responsibility"; material da disciplina, capítulo 23: https://eduardo-da-silva.github.io/poo2/modulo6/capitulo23/
 
 ## Limitações e o que faria diferente
+- Não há entidades `Investimento`, `Carteira` ou `Orçamento` (exemplos de composição e associação do capítulo 3); o orçamento por categoria é representado por `Meta`, que referencia a categoria pelo nome.
 - Usar `Decimal` no lugar de `float` para dinheiro.
 - Importar o mesmo arquivo duas vezes duplica os lançamentos; falta um identificador de origem.
 - Despesas podem deixar o saldo negativo (`Conta.sacar` não é usado no registro).

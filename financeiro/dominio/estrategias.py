@@ -59,6 +59,24 @@ class RendimentoCDBPrefixado(EstrategiaRendimento):
         return round(valor * ((1 + self.taxa_anual) ** (meses / 12) - 1), 2)
 
 
+class RendimentoCDBPosFixado(EstrategiaRendimento):
+    """Rende conforme um índice que muda todo mês (0.01 = 1%)."""
+
+    def __init__(self, indices_mensais: list[float]):
+        for indice in indices_mensais:
+            _nao_negativo(indice=indice)
+        self.indices_mensais = tuple(indices_mensais)
+
+    def render(self, valor, meses):
+        _nao_negativo(valor=valor, meses=meses)
+        if meses > len(self.indices_mensais):
+            raise ValueError("Faltam índices para o prazo informado.")
+        total = valor
+        for indice in self.indices_mensais[:meses]:
+            total *= 1 + indice
+        return round(total - valor, 2)
+
+
 class CorrecaoPorIndices(EstrategiaCorrecao):
     """Acumula uma série de índices mensais (0.01 = 1%)."""
 

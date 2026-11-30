@@ -25,3 +25,11 @@ def test_erros():
         e.RendimentoPoupanca(-0.1)
     with pytest.raises(TypeError):
         e.EstrategiaJuros()
+
+
+def test_cdb_pos_fixado():
+    cdb = e.RendimentoCDBPosFixado([0.01, 0.02])
+    assert cdb.render(1000, 2) == 30.2
+    assert cdb.render(1000, 0) == 0
+    with pytest.raises(ValueError):
+        cdb.render(1000, 3)
