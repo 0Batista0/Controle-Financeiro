@@ -1,5 +1,5 @@
 import pytest
-from financeiro.conta import Conta
+from financeiro.dominio.conta import Conta
 
 def test_criar_conta_valida():
     conta = Conta("Banco do Brasil", 500.0)

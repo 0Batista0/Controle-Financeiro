@@ -127,3 +127,28 @@ Ela recebe um objeto Fechamento e compara o resultado de fechamento.saldo_period
 
 ### 4. Como é gerido o saldo da conta?
 A alteração de saldo da classe Conta é encapsulada em métodos próprios (depositar e sacar). O método depositar impede valores negativos ou nulos, e o sacar valida se existe saldo suficiente antes de efetuar a operação, protegendo o atributo interno.
+
+---
+
+### Passo 4 — Executando o sistema
+
+```bash
+python main.py                           # cenário de demonstração (grava em financeiro.db)
+python main.py                           # rode de novo: os dados continuam lá
+python main.py menu                      # menu interativo
+python main.py --armazenamento memoria   # sem gravar em disco
+```
+
+Para importar um extrato pelo menu, cadastre uma conta e use `exemplos/bancox.csv` (banco `bancox`) ou `exemplos/bancoy.csv` (banco `bancoy`).
+
+## Estrutura
+
+```
+financeiro/dominio/         entidades, regras, estratégias, eventos, contratos de repositório
+financeiro/aplicacao/       casos de uso, portas e handlers
+financeiro/infraestrutura/  memória, SQLite, leitores, importadores, exportadores, barramento
+financeiro/entrada/         menu e cenário
+financeiro/composicao.py    raiz de composição
+```
+
+As decisões de projeto estão em [DECISOES.md](DECISOES.md).

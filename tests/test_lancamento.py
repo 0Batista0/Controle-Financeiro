@@ -1,7 +1,7 @@
 import pytest
 from datetime import date
-from financeiro.categoria import Categoria
-from financeiro.lancamento import Lancamento
+from financeiro.dominio.categoria import Categoria
+from financeiro.dominio.lancamento import Lancamento
 
 def test_criar_lancamento_valido():
     cat = Categoria("Mercado", "despesa")

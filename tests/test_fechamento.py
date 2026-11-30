@@ -1,8 +1,8 @@
 import pytest
 from datetime import date
-from financeiro.categoria import Categoria
-from financeiro.lancamento import Lancamento
-from financeiro.fechamento import Fechamento
+from financeiro.dominio.categoria import Categoria
+from financeiro.dominio.lancamento import Lancamento
+from financeiro.dominio.fechamento import Fechamento
 
 def test_fechamento_calculo_totais():
     cat_rec = Categoria("Salário", "receita")
