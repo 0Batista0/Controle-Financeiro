@@ -1,5 +1,5 @@
 import pytest
-from financeiro.categoria import Categoria
+from financeiro.dominio.categoria import Categoria
 
 def test_criar_categoria_valida():
     cat = Categoria("Alimentação", "despesa")
